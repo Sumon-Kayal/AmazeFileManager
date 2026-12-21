@@ -575,6 +575,7 @@
     <string name="encrypt_option_use_aze">Amaze titkosítási formátum használata</string>
     <string name="encrypt_file_must_end_with_aze">A titkosított fájloknak az \".aze\" kiterjesztést kell használniuk.</string>
     <string name="encrypt_file_must_end_with_aes">A titkosított fájloknak fájlkiterjesztésként az \".aes\" kiterjesztést kell használniuk.</string>
+    <string name="error_aescrypt_decrypt_failed">A(z) \'%1$s\' nem fejthető vissza: \'%2$s\'</string>
     <string name="cannot_overwrite">Nem lehet felülírni a fájlt.</string>
     <string name="saved_single_file">Fájl mentve \'%s\'-ként.</string>
     <string name="saved_multi_files">%d fájl mentve.</string>
@@ -639,7 +640,6 @@
     <string name="ftp_readonly">Csak olvasási hozzáférés</string>
     <string name="legacy_listing_title">Örökölt lista használata a gyökérhez</string>
     <string name="legacy_listing_summary">Ha engedélyezve van, az örökölt módszer lesz használva a fájlok listázására</string>
-    <string name="error_unsupported_v5_rar">A(z) \"%s\" RAR egy nem támogatott RAR V5 archívum.</string>
     <string name="ftp_prompt_restart_server">A módosítások érvénybe léptetéséhez újra kell indítania az FTP-kiszolgálót.</string>
     <string name="error_permission_denied">Hozzáférés megtagadva</string>
     <string name="error_archive_password_incorrect">Rossz archívum jelszó.</string>

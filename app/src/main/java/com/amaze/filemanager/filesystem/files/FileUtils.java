@@ -377,7 +377,11 @@ public class FileUtils {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
         && !permissionsActivity.getPackageManager().canRequestPackageInstalls()) {
       permissionsActivity.requestInstallApkPermission(
-          () -> installApk(f, permissionsActivity), true);
+          () -> {
+            installApk(f, permissionsActivity);
+            return null;
+          },
+          true);
     }
 
     Intent intent = new Intent(Intent.ACTION_VIEW);
@@ -586,27 +590,55 @@ public class FileUtils {
    * ["smb://user;workgroup:passw0rd@12.3.4", "smb://user;workgroup:passw0rd@12.3.4/user", "smb://user;workgroup:passw0rd@12.3.4/user/Documents", "smb://user;workgroup:passw0rd@12.3.4/user/Documents/flare.doc"]
    * </code>
    *
-   * @param path
+   * @param pathParam
    * @return string array of incremental path segments
    */
-  public static String[] getPathsInPath(String path) {
+  public static String[] getPathsInPath(String pathParam) {
+    String path = pathParam;
+    path = path.trim();
+    if (path.isEmpty()) {
+      return new String[0];
+    }
+    if (path.equals("/")) {
+      return new String[] {"/"};
+    }
     if (path.endsWith("/")) {
       path = path.substring(0, path.length() - 1);
     }
     path = path.trim();
 
-    ArrayList<String> paths = new ArrayList<>();
     @Nullable String urlPrefix = null;
     @Nullable Pair<String, String> splitUri = splitUri(path);
     if (splitUri != null) {
       urlPrefix = splitUri.first;
       path = splitUri.second;
+
+      if (path == null) {
+        return new String[] {urlPrefix};
+      }
     }
 
     if (!path.startsWith("/")) {
       path = "/" + path;
     }
 
+    ArrayList<String> paths = buildPaths(path, urlPrefix);
+
+    paths.add(urlPrefix != null ? urlPrefix : "/");
+    Collections.reverse(paths);
+
+    return paths.toArray(new String[0]);
+  }
+
+  /**
+   * Splits a given path to URI prefix (if exists) and path.
+   *
+   * @param pathParam
+   * @return string array of incremental path segments
+   */
+  public static ArrayList<String> buildPaths(String pathParam, String urlPrefix) {
+    ArrayList<String> paths = new ArrayList<>();
+    String path = pathParam;
     while (path.length() > 0) {
       if (urlPrefix != null) {
         paths.add(urlPrefix + path);
@@ -619,15 +651,7 @@ public class FileUtils {
         break;
       }
     }
-
-    if (urlPrefix != null) {
-      paths.add(urlPrefix);
-    } else {
-      paths.add("/");
-    }
-    Collections.reverse(paths);
-
-    return paths.toArray(new String[0]);
+    return paths;
   }
 
   /**
@@ -1027,12 +1051,38 @@ public class FileUtils {
     if (!CONTENT.name().equalsIgnoreCase(uri.getScheme())) {
       LOG.warn("URI must start with content://. URI was [" + uri + "]");
     }
-    File pathFile = new File(uri.getPath().substring(FILE_PROVIDER_PREFIX.length() + 1));
+
+    String path = uri.getPath();
+    if (path == null) {
+      LOG.warn("Uri.getPath() returned null for uri [{}]", uri);
+      return null;
+    }
+
+    // Expect paths like "/<FILE_PROVIDER_PREFIX>/..." (note leading slash)
+    final String expectedPrefix = "/" + FILE_PROVIDER_PREFIX + "/";
+    File pathFile = null;
+
+    if (path.startsWith(expectedPrefix) && path.length() > expectedPrefix.length()) {
+      // safe substring only when prefix present and there's remaining text
+      String relative = path.substring(expectedPrefix.length());
+      pathFile = new File(relative);
+      LOG.debug("Parsed provider-relative path [{}] from uri [{}]", relative, uri);
+    } else {
+      // unexpected shape — log and fall back to using the full path
+      LOG.warn(
+          "URI path [{}] doesn't start with expected prefix [{}]. Using full path as fallback.",
+          path,
+          expectedPrefix);
+      pathFile = new File(path);
+    }
+
     if (!pathFile.exists()) {
       LOG.warn("Failed to navigate to the initial path: {}", pathFile.getPath());
-      pathFile = new File(uri.getPath());
-      LOG.warn("Attempting to navigate to the fallback path: {}", pathFile.getPath());
+      File fallback = new File(path);
+      LOG.warn("Attempting to navigate to the fallback path: {}", fallback.getPath());
+      return fallback;
     }
+
     return pathFile;
   }
 

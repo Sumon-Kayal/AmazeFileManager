@@ -436,6 +436,7 @@ public class MainFragment extends Fragment
       };
 
   public void home() {
+    setHideFab(false);
     loadlist((mainFragmentViewModel.getHome()), false, OpenMode.FILE, false);
   }
 
@@ -851,16 +852,6 @@ public class MainFragment extends Fragment
       }
     }
 
-    if (mainFragmentViewModel.getListElements().size() == 0) {
-      if (nofilesview != null) nofilesview.setVisibility(View.VISIBLE);
-      if (listView != null) listView.setVisibility(View.GONE);
-      if (mSwipeRefreshLayout != null) mSwipeRefreshLayout.setEnabled(false);
-    } else {
-      if (nofilesview != null) nofilesview.setVisibility(View.GONE);
-      if (listView != null) listView.setVisibility(View.VISIBLE);
-      if (mSwipeRefreshLayout != null) mSwipeRefreshLayout.setEnabled(true);
-    }
-
     boolean isOtg = (OTGUtil.PREFIX_OTG + "/").equals(mainFragmentViewModel.getCurrentPath());
 
     if (getBoolean(PREFERENCE_SHOW_GOBACK_BUTTON)
@@ -877,6 +868,18 @@ public class MainFragment extends Fragment
                 .size
                 .equals(getString(R.string.goback)))) {
       mainFragmentViewModel.getListElements().add(0, getBackElement());
+    }
+
+    // Update the empty state after adding the parent-directory entry.
+    // An empty directory can still display the '..' navigation item.
+    if (mainFragmentViewModel.getListElements().isEmpty()) {
+      if (nofilesview != null) nofilesview.setVisibility(View.VISIBLE);
+      if (listView != null) listView.setVisibility(View.GONE);
+      if (mSwipeRefreshLayout != null) mSwipeRefreshLayout.setEnabled(false);
+    } else {
+      if (nofilesview != null) nofilesview.setVisibility(View.GONE);
+      if (listView != null) listView.setVisibility(View.VISIBLE);
+      if (mSwipeRefreshLayout != null) mSwipeRefreshLayout.setEnabled(true);
     }
 
     if (grid && mainFragmentViewModel.isList()) {
@@ -964,18 +967,14 @@ public class MainFragment extends Fragment
           if (!isAdded()) return;
 
           String fileName = requireMainActivity().getScrollToFileName();
-
-          if (fileName != null)
-            mainFragmentViewModel
-                .getScrollPosition(fileName)
-                .observe(
-                    getViewLifecycleOwner(),
-                    scrollPosition -> {
-                      if (scrollPosition != -1)
-                        listView.scrollToPosition(
-                            Math.min(scrollPosition + 4, adapter.getItemCount() - 1));
-                      adapter.notifyItemChanged(scrollPosition);
-                    });
+          if (fileName != null) {
+            int scrollPosition = mainFragmentViewModel.getScrollPosition(fileName);
+            if (scrollPosition != -1) {
+              requireMainActivity().setScrollToFileName(null);
+              listView.scrollToPosition(Math.min(scrollPosition + 4, adapter.getItemCount() - 1));
+              adapter.notifyItemChanged(scrollPosition);
+            }
+          }
         });
   }
 
@@ -1063,13 +1062,14 @@ public class MainFragment extends Fragment
               AppCompatEditText textfield =
                   dialog.getCustomView().findViewById(R.id.singleedittext_input);
               String name1 = textfield.getText().toString().trim();
+              String targetParent = f.getParent(requireContext());
 
               getMainActivity()
                   .mainActivityHelper
                   .rename(
-                      mainFragmentViewModel.getOpenMode(),
+                      f.getMode(),
                       f.getPath(),
-                      mainFragmentViewModel.getCurrentPath(),
+                      targetParent,
                       name1,
                       f.isDirectory(),
                       getActivity(),
@@ -1084,6 +1084,10 @@ public class MainFragment extends Fragment
               } else if (text.length() < 1) {
                 return new WarnableTextInputValidator.ReturnState(
                     WarnableTextInputValidator.ReturnState.STATE_ERROR, R.string.field_empty);
+              } else if (text.equals(f.getName(getMainActivity()))) {
+                return new WarnableTextInputValidator.ReturnState(
+                    WarnableTextInputValidator.ReturnState.STATE_WARNING,
+                    R.string.no_changes_while_rename);
               }
 
               return new WarnableTextInputValidator.ReturnState();

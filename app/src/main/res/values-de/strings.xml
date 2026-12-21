@@ -42,7 +42,7 @@
     <string name="enterpath">Pfad eingeben</string>
     <string name="cancel">Abbrechen</string>
     <string name="create">Erstellen</string>
-    <string name="loading">Lade&amp;#8230;</string>
+    <string name="loading">Wird geladen …</string>
     <string name="file_empty">Datei ist leer</string>
     <string name="error">Fehler</string>
     <string name="search_results">Suchergebnisse für %s</string>
@@ -71,23 +71,24 @@
     <string name="about">Über</string>
     <string name="extract">Extrahieren</string>
     <string name="compress">Komprimieren</string>
+    <string name="open_in_terminal">Im Terminal öffnen</string>
     <string name="yes">Ja</string>
     <string name="no">Nein</string>
-    <string name="dialog_delete_category_directories">VERZEICHNISSE</string>
-    <string name="dialog_delete_category_files">DATEIEN</string>
+    <string name="dialog_delete_category_directories">Verzeichnisse</string>
+    <string name="dialog_delete_category_files">Dateien</string>
     <string name="dialog_delete_disclaimer">Möchten Sie die folgenden Dateien wirklich endgültig löschen\?</string>
     <string name="dialog_delete_temporarily_disclaimer">Sind Sie sicher, dass Sie die folgenden Elemente löschen möchten\?</string>
     <string name="dialog_restore_disclaimer">Sind Sie sicher, dass Sie die folgenden Elemente wiederherstellen möchten\?</string>
     <string name="dialog_delete_title">Bestätigen</string>
     <string name="deleting">Löschen</string>
-    <string name="question_set_path_as_home">Möchten Sie den aktuellen Pfad als Standard für dieses Tab setzen\?</string>
+    <string name="question_set_path_as_home">Soll der aktuelle Pfad als Startordner für diesen Tab festgelegt werden?</string>
     <string name="directorysort">Sortierungsmodus der Verzeichnisse</string>
     <string name="sort_by">Sortieren nach</string>
     <string name="sort_by_colon">Sortieren nach</string>
     <string name="sort_only_this">Nur diesen Ordner</string>
-    <string name="theme">Thema</string>
+    <string name="theme">Design</string>
     <string name="random">Zufälliger Skin</string>
-    <string name="random_summary">Nimm zufälliges Thema beim Starten</string>
+    <string name="random_summary">Wählt beim Start eine zufällige Primärfarbe</string>
     <string name="colorize">Symbole einfärben</string>
     <string name="colorize_summary">Setzt ein paar andere Symbolfarben als das Farbthema.</string>
     <string name="home">Startseite</string>
@@ -237,7 +238,7 @@
     <string name="primary_color_title">Primärfarbe</string>
     <string name="primary_color_summary">Farbe für große Elemente des linken Tabs setzen</string>
     <string name="accent_color_title">Akzentfarbe</string>
-    <string name="accent_color_summary">Setze Farbe des FAB und anderer kleiner UI Elemente</string>
+    <string name="accent_color_summary">Farbe für den Aktionsbutton und andere kleine Elemente festlegen</string>
     <string name="icon_color_title">Farbe der Icons</string>
     <string name="icon_color_summary">Icon-Farbe setzen</string>
     <string name="choose_color">Farbe auswählen</string>
@@ -246,7 +247,10 @@
     <string name="databasereader">Datenbank-Leser</string>
     <string name="show_dividers">Trenner anzeigen</string>
     <string name="needs_access">Schreibrechte benötigt</string>
+    <string name="needs_access_summary">Bitte das Hauptverzeichnis auswählen für \t</string>
+    <string name="needs_access_summary1">\t, um Schreibzugriff für Dateivorgänge zu erteilen</string>
     <string name="smb_connection">SMB Verbindung</string>
+    <string name="smb_server">Hostname des SMB-Servers</string>
     <string name="server_address">IP-Adresse des Servers</string>
     <string name="username">Benutzername</string>
     <string name="password">Passwort</string>
@@ -280,6 +284,7 @@
     <string name="creatingfile">Erstelle Datei</string>
     <string name="creatingfolder">Erstelle Verzeichnis</string>
     <string name="renaming">Umbenennen</string>
+    <string name="no_changes_while_rename">Keine Änderungen vorgenommen, da neuer und alter Name identisch sind.</string>
     <string name="cant_be_empty">%s darf nicht leer sein</string>
     <string name="ip">Adresse</string>
     <string name="connection_name">Verbindungsname</string>
@@ -289,7 +294,7 @@
     <string name="cut">Ausschneiden</string>
     <string name="search">Suchen</string>
     <string name="invalid_name">Ungültiger Name</string>
-    <string name="search_hint">Eingeben zum Suchen&amp;#8230;</string>
+    <string name="search_hint">Suchbegriff eingeben …</string>
     <string name="advanced_search">Erweiterte Suche</string>
     <string name="regular_expression">Reguläre Ausdrücke</string>
     <string name="regular_expression_summary">Suche mithilfe eines Regulären Ausdrucks im Stile von BASH </string>
@@ -321,9 +326,68 @@
     <string name="translate_title">Übersetzen</string>
     <string name="translate_summary">Amaze in Ihre Sprache übersetzen</string>
     <string name="paypal_copy_message">PayPal-ID in die Zwischenablage kopiert</string>
-    <string name="searching_devices">Suche nach Geräten</string>
-    <string name="bookmark_lost">Lesezeichen nicht gefunden, erstelle erneut&amp;#8230;</string>
+    <string name="smb_search_network_required">Für die Gerätesuche ist eine Verbindung mit einem lokalen Netzwerk erforderlich. Eine Hostadresse kann manuell eingegeben werden.</string>
+    <string name="searching_devices">Geräte werden gesucht</string>
+    <string name="smb_manual_enter_host">Hostname manuell eingeben</string>
+    <string name="bookmark_lost">Lesezeichen nicht gefunden, wird neu erstellt …</string>
 
+    <string name="smb_instructions"><![CDATA[
+        <html>
+            <body>
+                <h1>Zugriff auf einen freigegebenen Windows-Ordner unter Android (SMB)</h1>
+                <br/>
+                <br/>
+                <ul>
+                    <li>
+                        <b>Dateifreigabe unter Windows aktivieren</b>
+                        <br/>
+                    </li>
+                    <p style=&quot;margin-left: 40px&quot;>
+                        Die Systemsteuerung öffnen, unter „Netzwerk und Internet“ auf „Heimnetzgruppe- und Freigabeoptionen auswählen“ klicken, „Erweiterte Freigabeeinstellungen ändern“ auswählen und die Funktion „Datei- und Druckerfreigabe“ aktivieren.
+                        <br/>
+                        <br/>
+                    </p>
+
+                    <li>
+                        <b>Weitere Einstellungen für die Dateifreigabe</b>
+                        <br/>
+                    </li>
+                    <p style=&quot;margin-left: 40px&quot;>
+                        Hier lassen sich bei Bedarf auch die übrigen erweiterten Freigabeeinstellungen anpassen.
+                        <br/>
+                        Beispielsweise kann der Zugriff auf Dateien ohne Passwort aktiviert werden, wenn allen Geräten im lokalen Netzwerk vertraut wird. Sobald die Datei- und Druckerfreigabe aktiviert ist, den Datei-Explorer bzw. Windows-Explorer öffnen, mit der rechten Maustaste auf den freizugebenden Ordner klicken und „Eigenschaften“ auswählen.
+                        <br/>
+                        Auf die Schaltfläche „Freigabe“ klicken und den Ordner im Netzwerk verfügbar machen.
+                        <br/>
+                        <br/>
+                        </p>
+
+                    <li>
+                        <b>Sicherstellen, dass beide Geräte mit demselben WLAN verbunden sind</b>
+                        <br/>
+                    </li>
+                    <p style=&quot;margin-left: 40px&quot;>
+                        Diese Funktion stellt Dateien im lokalen Netzwerk bereit; PC und Mobilgerät müssen sich daher im selben lokalen Netzwerk befinden. Auf einen freigegebenen Windows-Ordner kann nicht über das Internet oder über eine mobile Datenverbindung zugegriffen werden – das Smartphone muss mit dem WLAN verbunden sein.
+                        <br/>
+                        <br/>
+                    </p>
+
+                    <li>
+                        <b>IP-Adresse ermitteln</b>
+                        <br/>
+                    </li>
+                    <p style=&quot;margin-left: 40px&quot;>
+                        Die Eingabeaufforderung öffnen, „ipconfig“ eingeben und die Eingabetaste drücken. Unter dem jeweiligen Netzwerkadapter gibt „Standardgateway“ die IP-Adresse des Routers an und „IPv4-Adresse“ die IP-Adresse des Computers.
+                        <br/>
+                        <br/>
+                    </p>
+
+                    <b>Details im SMB-Dialogfeld eingeben</b>
+                    <br/>
+                </ul>
+            </body>
+        </html>
+    ]]></string>
     <string name="share_limit">Es können nicht mehr als 100 Dateien geteilt werden</string>
     <string name="otg_access">Stammverzeichnis des OTG-Geräts wählen</string>
     <string name="information">Informationen</string>
@@ -437,7 +501,7 @@
     <string name="properties_copied_clipboard">in die Zwischenablage kopiert</string>
     <string name="contributors_1_summary">Übersetzung</string>
     <string name="contributors_2_summary">Symbol und Banner</string>
-    <string name="contributors_3_summary">Theme Engine</string>
+    <string name="contributors_3_summary">Design-Engine</string>
     <string name="contributors_4_summary">Schatten hinter FAB</string>
     <string name="contributors_5_summary">Farbübergang beim Wischen von Tabs</string>
     <string name="contributors_6_summary">FTP-Server</string>
@@ -455,7 +519,7 @@
     <string name="crypt_pref_master_password_title">Master-Passwort</string>
     <string name="crypt_pref_master_password_summary">Legen Sie ein Master-Passwort für die Verschlüsselung fest.\n         Lassen Sie das Feld leer um es zu entfernen.</string>
     <string name="crypt_pref_fingerprint_title">Fingerabdruck</string>
-    <string name="crypt_pref_fingerprint_summary">Verwenden Sie den Fingerabdruck bei der Authentifizierung</string>
+    <string name="crypt_pref_fingerprint_summary">Fingerabdruck zur Authentifizierung beim Verschlüsseln verwenden</string>
     <string name="crypt_fingerprint_no_permission">Fingerabdruck-Berechtigungen fehlen</string>
     <string name="crypt_fingerprint_not_enrolled">Kein Fingerabdruck vorhanden</string>
     <string name="crypt_fingerprint_no_security">Keine Displaysperre gefunden</string>
@@ -481,12 +545,12 @@
     <string name="edit_bookmark">Lesezeichen bearbeiten</string>
     <string name="question_delete_bookmark">Lesezeichen löschen\?</string>
 
-    <string name="cloud_error_plugin">Amaze Cloud-Plugin konnte nicht gefunden werden. Bitte laden Sie es aus dem Play Store herunter.</string>
+    <string name="cloud_error_plugin">Amaze Cloud-Plug-in wurde nicht gefunden. Bitte aus dem Play Store herunterladen.</string>
     <string name="cloud_error_failed_restart">Fehler beim Laden der Verbindung.\n         Bitte öffnen Sie Amaze Cloud einmal.</string>
     <string name="cloud_remove">Möchten Sie die Cloud-Verbindung entfernen\?</string>
     <string name="cloud_fail_authenticate">Authentifizierung fehlgeschlagen</string>
     <string name="cloud_share_copied">Teilbarer Link wurde in die Zwischenablage kopiert</string>
-    <string name="copy_low_memory">Speicher fast voll, bitte machen Sie etwas RAM frei</string>
+    <string name="copy_low_memory">Arbeitsspeicher wird knapp. Bitte etwas RAM freigeben</string>
     <string name="cloud_token_lost">Token verloren, bitte melden Sie sich erneut an</string>
     <string name="monofont">Monospace-Schriftart</string>
     <string name="showHeaders">Header anzeigen</string>
@@ -496,8 +560,8 @@
 	<string name="item">Objekt</string>
 	<string name="items">Elemente</string>
 	
-	<string name="byte_singular">byte</string>
-	<string name="bytes">bytes</string>
+	<string name="byte_singular">Byte</string>
+	<string name="bytes">Bytes</string>
     <!-- end of plurals -->
 
     <string name="no_name">Datei sollte einen Namen haben</string>
@@ -507,7 +571,7 @@
     <string name="failed_cloud_api_key">Authentifizierung für Cloud-Plugin fehlgeschlagen</string>
 
     <string name="local_inet_addr_error">Lokale Internetadresse konnte nicht ermittelt werden</string>
-    <string name="intent_save_as">Speichern unter&amp;#8230;</string>
+    <string name="intent_save_as">Speichern unter …</string>
     <string name="go">Los</string>
     <string name="advanced">Fortgeschritten</string>
     <string name="typeable_paths_title">Benutzerdefinierte Pfade</string>
@@ -524,14 +588,16 @@
     <string name="channel_name_ftp">Amaze FTP-Server</string>
     <string name="channel_description_ftp">Benachrichtigungen für den Amaze Dateimanager FTP-Server</string>
 
-    <string name="processing">Bearbeite&amp;#8230;</string>
+    <string name="processing">Wird verarbeitet …</string>
     <string name="failed_no_connection">Dateien konnten nicht geladen werden. Bitte prüfen Sie Ihre Internetverbindung.</string>
 
     <string name="update">AKTUALISIERUNG</string>
 	<string name="scp_connection">SCP/SFTP-Verbindung</string>
     <string name="ftp_connection">FTP-Verbindung</string>
     <string name="ftps_connection">FTP per SSL-Verbindung</string>
+    <string name="ftps_enable_explicit_tls">Explizites TLS</string>
     <string name="scp_port">Port</string>
+    <string name="ssh_host_key_verification_prompt">Die Authentizität von Host „%1$s“ kann nicht festgestellt werden.\n\nDer Fingerabdruck des %2$s-Schlüssels lautet %3$s.\n\nBitte auf „Ja“ tippen, um die Identität zu bestätigen; andernfalls auf „Nein“ tippen.</string>
     <string name="ssh_host_key_verification_prompt_title">Gerät verifizieren</string>
     <string name="ssh_select_pem_button">Privater SSH-Schlüssel</string>
     <string name="ssh_pem_key_parse_error">Lesefehler für ausgewähltes PEM: %s</string>
@@ -540,7 +606,8 @@
     <string name="ssh_authentication_failure_key">Anmeldung fehlgeschlagen: Benutzername oder Privater Schlüssel ungültig.</string>
     <string name="ssh_connect_failed">Kann keine Verbindung herstellen zu %1$s:%2$d: %3$s</string>
     <string name="ssh_connect_failed_host_key_changed_title">WARNUNG: DIE ID DES ENTFERNTEN COMPUTERS HAT SICH VERÄNDERT!</string>
-    <string name="ssh_key_prompt_passphrase">Bitte geben Sie die Schlüsselpassphrase ein.</string>
+    <string name="ssh_connect_failed_host_key_changed_message">MÖGLICHERWEISE GEHT HIER ETWAS BÖSARTIGES VOR!\n\nJemand könnte die Verbindung gerade abhören (Man-in-the-Middle-Angriff)! Es ist auch möglich, dass der Hostschlüssel gerade geändert wurde. Der Fingerabdruck des vom entfernten Host gesendeten öffentlichen Schlüssels stimmt nicht mit dem in Amaze gespeicherten überein.\n\nBitte die Systemadministration kontaktieren oder eine neue Verbindung einrichten, um weiterhin eine Verbindung zum Server herzustellen.</string>
+    <string name="ssh_key_prompt_passphrase">Bitte Schlüsselpassphrase eingeben.</string>
     <string name="add_shortcut_not_supported_by_launcher">Die Erstellung von Verknüpfungen wird von Ihrem Launcher nicht unterstützt.</string>
     
     <string name="select_color_config">Farbkonfiguration auswählen</string>
@@ -569,24 +636,33 @@
     <string name="no_obtainable_info">Es gibt keine Info zu dieser Datei</string>
     <string name="reopen_from_source">Klappt nicht, bitte erneut von letzter App aus öffnen</string>
     <string name="no_file_error">Etwas ist schief gelaufen, hier gibt es nichts zu öffnen</string>
-    <string name="file_too_long">Die Datei ist zu lang und kann nicht bearbeitet werden. Sie können jedoch die ersten %d Zeichen lesen</string>
+    <string name="file_too_long">Die Datei ist zu groß und kann nicht bearbeitet werden. Die ersten %d Zeichen können jedoch gelesen werden.</string>
     <string name="file_read_only">Die Datei wurde als nur lesend geöffnet.</string>
     <string name="got_it">Alles klar!</string>
-    <string name="encrypt_file_save_as">Verschlüsselte Datei speichern als&amp;#8230;</string>
-    <string name="encrypt_folder_save_as">Verschlüsselten Ordner speichern als&amp;#8230;</string>
+    <string name="encrypt_file_save_as">Verschlüsselte Datei speichern unter …</string>
+    <string name="encrypt_folder_save_as">Verschlüsselten Ordner speichern unter …</string>
     <string name="encrypt_option_use_aze">Amaze-Verschlüsselungsformat verwenden</string>
-    <string name="encrypt_file_must_end_with_aze">Verschlüsselte Dateien müssen \".aze\" als Dateierweiterung verwenden.</string>
-    <string name="encrypt_file_must_end_with_aes">Verschlüsselte Dateien müssen \".aes\" als Dateierweiterung verwenden.</string>
+    <string name="encrypt_option_use_aescrypt_desc"><![CDATA[
+        <p>AESCrypt ist ein plattformübergreifendes Open-Source-Dateiverschlüsselungsformat auf Basis der AES-Verschlüsselung. Es lässt sich auch mit AESCrypt-Programmen auf anderen Plattformen entschlüsseln.</p>
+       <p>AESCrypt-Website: https://www.aescrypt.com</p>
+    ]]></string>
+    <string name="encrypt_option_use_azecrypt_desc"><![CDATA[
+        <p>Das Verschlüsselungsformat von Amaze basiert ebenfalls auf der AES-Verschlüsselung, kann im Gegensatz zum AESCrypt-Format jedoch nur auf diesem Gerät entschlüsselt werden. Zudem dürfen weder Amaze File Manager von diesem Gerät deinstalliert noch die Art der Bildschirmsperre geändert werden, da die verschlüsselte Datei sonst nicht wiederhergestellt werden kann.</p>
+    ]]></string>
+    <string name="encrypt_file_must_end_with_aze">Verschlüsselte Dateien müssen „.aze“ als Dateiendung verwenden.</string>
+    <string name="encrypt_file_must_end_with_aes">Verschlüsselte Dateien müssen „.aes“ als Dateiendung verwenden.</string>
+    <string name="error_aescrypt_decrypt_failed">\'%1$s\': \'%2$s\' kann nicht entschlüsselt werden</string>
     <string name="cannot_overwrite">Datei kann nicht überschrieben werden.</string>
-    <string name="saved_single_file">Datei als \'%s\' gespeichert.</string>
+    <string name="saved_single_file">Datei wurde unter „%s“ gespeichert.</string>
     <string name="saved_multi_files">%d Dateien gespeichert.</string>
     <string name="create_hidden_file_warn">Die erstellte Datei wird in der Dateiliste ausgeblendet.</string>
     <string name="grant_apkinstall_permission">App benötigt die Berechtigung zum Installieren von Apps um fortzufahren.</string>
+    <string name="grant_terminal_permission">Die App benötigt die Berechtigung, um Befehle mit der ausgewählten Terminal-App auszuführen.</string>
     <string name="time_remaining">Zeit verbleibend</string>
     <string name="transfer_rate">Transferrate</string>
     <string name="unknown">unbekannt</string>
     <string name="multiple_invalid_archive_entries">Einige Dateien aus dem Archiv können nicht extrahiert werden. Das Archiv könnte beschädigt sein oder stammt von einer bösartigen Quelle.</string>
-    <string name="saf_otg_explanation">Aus Sicherheitsgründen wird nun das Dateisystem von Android selbst aufgerufen. Bitte wählen Sie das USB-Gerät aus der Liste auf der linken Seite.</string>
+    <string name="saf_otg_explanation">Aus Sicherheitsgründen wird nun zur Android-Dateiauswahl gewechselt. Bitte das USB-Gerät in der linken Liste auswählen.</string>
     <string name="donation_thanks">Vielen Dank für Ihre Spende. Das hält uns motiviert! (:</string>
     <string name="enable_marquee_filename">Lauftext für lange Dateinamen aktivieren</string>
     <string name="archive_password_prompt">Bitte geben Sie das Archivpasswort ein:</string>
@@ -595,6 +671,7 @@
     <string name="close">Schließen</string>
     <string name="bookmark_exists">Lesezeichen existiert</string>
     <string name="hide_media">Vor Media-Browser verstecken</string>
+    <string name="ssh_connect_failed_host_key_changed_prompt">MÖGLICHERWEISE GEHT HIER ETWAS BÖSARTIGES VOR!\n\nJemand könnte die Verbindung gerade abhören (Man-in-the-Middle-Angriff)! Es ist auch möglich, dass der Hostschlüssel gerade geändert wurde. Der Fingerabdruck des vom entfernten Host gesendeten öffentlichen Schlüssels stimmt nicht mit dem in Amaze gespeicherten überein.\n\nEs kann mit dem Aktualisieren des Host-Fingerabdrucks fortgefahren oder das Aktualisieren der SSH-Verbindungseinstellungen abgebrochen werden.</string>
     <string name="update_host_key">Geräteschlüssel aktualisieren</string>
     <string name="cancel_recommended">Abbrechen (empfohlen)</string>
     <string name="failed_install_apk">Installation fehlgeschlagen</string>
@@ -623,6 +700,7 @@
     <string name="error_snackbar_action">Bericht</string>
     <string name="what_device_headline">Info:</string>
     <string name="what_happened_headline">Was ist passiert:</string>
+    <string name="info_labels">Was:\nAnfrage:\nGMT-Zeit:\nPaket:\nVersion:\nBetriebssystemversion:\nGerät:\nModell:\nProdukt:</string>
     <string name="your_comment">Ihr Kommentar (auf Englisch):</string>
     <string name="error_details_headline">Details:</string>
     <string name="app_ui_crash">App/Oberfläche abgestürzt</string>
@@ -641,30 +719,39 @@
     <string name="ftp_readonly">Nur-Lesen Zugriff</string>
     <string name="legacy_listing_title">Alte Auflistung für Root verwenden</string>
     <string name="legacy_listing_summary">Wenn aktiviert, wird die Legacy-Methode für die Auflistung von Dateien verwendet</string>
-    <string name="error_unsupported_v5_rar">RAR-Archiv \"%s\" ist ein nicht unterstütztes RAR v5-Archiv.</string>
+    <string name="error_unsupported_rar_version">Das RAR-Archiv „%s“ ist ein nicht unterstütztes RAR-Archiv.</string>
     <string name="ftp_prompt_restart_server">Sie müssen den FTP-Server neu starten, damit die Änderungen angewendet werden.</string>
     <string name="error_permission_denied">Berechtigung verweigert</string>
     <string name="error_archive_password_incorrect">Falsches Archiv-Passwort.</string>
     <string name="error_archive_cannot_extract">Kann Archiv-Eintrag \"%s\" nicht nach \"%s\" extrahieren.</string>
     <string name="drag_and_drop_preference">Drag and Drop Präferenz auswählen (Experimentell)</string>
     <string name="drag_to_move_copy">Berühren und wischen um Dateien zu verschieben oder zu kopieren</string>
-    <string name="drag_to_select">Berühren und wischen um Dateien auszuwählen</string>
+    <string name="drag_to_select">Berühren und ziehen, um Dateien auszuwählen</string>
     <string name="disable">Deaktivieren</string>
     <string name="choose_operation">Aktion für Durchführung auswählen</string>
     <string name="remember">Für nächstes mal merken</string>
     <string name="ftp_prompt_accept_first_start_saf_access_title">Für FTP-Server den Zugriff auf SAF gewähren</string>
+    <string name="ftp_prompt_accept_first_start_saf_access">Da der FTP-Server zum ersten Mal gestartet wird und der interne Speicher des Geräts als freigegebener Ordner verwendet wird, muss Amaze der Zugriff auf den Speicher über den System-Dateimanager (Storage Access Framework) gewährt werden.\n\n
+
+Dies ist nur einmal erforderlich, bis beim nächsten Mal ein neuer Speicherort für die Freigabe ausgewählt wird.</string>
+    <string name="android_data_prompt_saf_access">Seit Android 10 unterliegen bestimmte Verzeichnisse Einschränkungen und erfordern den Zugriff über das Storage Access Framework.\n\nAmaze den Zugriff auf das Verzeichnis im System-Dateimanager durch Tippen auf „Zugriff erlauben“ gewähren.</string>
     <string name="android_data_prompt_saf_access_title">Zugriff auf SAF erlauben</string>
     <string name="ftp_preference_saf_filesystem_title">Älteres Dateisystem verwenden</string>
     <string name="ftp_preference_saf_filesystem">Auf neuen Android-Versionen aktivieren, für die Unterstützung zur Verwendung externer Speichergeräte</string>
-    <string name="ftp_server_fallback_path_reset_prompt">Der freigegebene Pfad des FTP-Servers wurde auf den internen Speicher zurückgesetzt, da Sie zur Legacy-Dateisystemimplementierung zurückwechseln. Bitte wählen Sie über das Menü oben rechts einen neuen Pfad aus.</string>
-    <string name="ftp_server_reset_notify">Geteilter Pfad des FTP-Servers wurde auf den internen Speicher zurückgesetzt</string>
+    <string name="ftp_server_fallback_path_reset_prompt">Der freigegebene Pfad des FTP-Servers wurde auf den internen Speicher zurückgesetzt, da wieder auf den älteren Dateisystemzugriff gewechselt wird. Bei Bedarf bitte über das Menü oben rechts einen neuen Pfad auswählen.</string>
+    <string name="ftp_server_reset_notify">Der freigegebene Pfad des FTP-Servers wurde auf den internen Speicher zurückgesetzt</string>
     <string name="ftp_server_root_unavailable">Sie wählen einen Pfad aus, der Root-Zugriff erfordert. Bitte aktivieren Sie in den Einstellungen den Root-Explorer, wenn Ihr Gerät gerootet ist.</string>
+    <string name="ftp_server_root_filesystem_warning">Der gewählte Pfad erfordert Root-Zugriff, wodurch Lese- und Schreibvorgänge im gesamten Dateisystem des Geräts möglich werden. Dies ist gefährlich – unvorsichtige Fehler können das Gerät unbrauchbar machen!\n\nWirklich fortfahren?</string>
+    <string name="ftp_server_ssl_cert_info_title">Informationen zum FTP-SSL-Zertifikat</string>
+    <string name="ftp_server_ssl_cert_info">Inhaber: %s\nAussteller: %s\nNicht gültig vor: %s\nNicht gültig nach: %s\n\nSHA-256-Fingerabdruck: %s</string>
+    <string name="ftp_server_ssl_cert_info_copied_to_clipboard">Informationen zum FTP-SSL-Zertifikat in die Zwischenablage kopiert</string>
     <string name="compressed_explorer_fragment_error_open_uri">Fehler beim Öffnen der URI \"%s\", um diese zu lesen.</string>
     <string name="error_empty_archive">\"%s\" ist ein leeres Archiv.</string>
     <string name="error_bad_archive_without_info">\"%s\" ist ein defektes Archiv.</string>
+    <string name="error_bad_archive_with_info">„%s“ ist ein beschädigtes Archiv.\nMeldung des Extraktors: „%s“</string>
     <string name="security_error">Datei konnte mit dieser App nicht geöffnet werden </string>
     <string name="cloud_drive_tooltip">Eine Verbindung mit Google Drive™ erstellen, um Dateien innerhalb Amaze File Manager zu verwalten.</string>
-    <string name="signin_with_google_title">Authentifizieren um Google Drive™ zu nutzen</string>
+    <string name="signin_with_google_title">Authentifizieren, um Google Drive™ zu verwenden</string>
     <string name="show_system_apps">System-Apps anzeigen</string>
     <string name="system_apps">System-Apps</string>
     <string name="select_inverse">Auswahl umkehren</string>
@@ -673,10 +760,19 @@
     <string name="select_similar">Ähnliche auswählen</string>
     <string name="select_fill">Füllung auswählen</string>
     <string name="error_fetching_google_play_product_list">Fehler beim Abruf der Produktliste von Google Play.</string>
+    <string name="grant_all_files_permission"><![CDATA[
+        <html>
+            <body>
+                Seit Android 11 verlangt Google von Dateimanagern, eine Berechtigung zum Verwalten aller Dateien auf dem Gerät einzuholen. Weitere Informationen sind unter https://developer.android.com/training/data-storage/manage-all-files verfügbar.<br/><br/>
+Auch Amaze File Manager benötigt diese Berechtigung. Nach dem Tippen auf „Gewähren“ auf dem nächsten Bildschirm die Option <b>Zugriff auf alle Dateien zulassen</b> auswählen.<br/><br/>
+                <font color=&apos;#ff6347&apos;><i>Durch Abbrechen dieses Dialogs wird die App beendet.</i></font>
+            </body>
+        </html>
+    ]]></string>
     <string name="user_apps">Benutzer-Apps</string>
-    <string name="appearance">Aussehen</string>
+    <string name="appearance">Darstellung</string>
     <string name="behavior">Verhalten</string>
-    <string name="appearance_summary">Thema, Farben und Aussehen des Dateimanagers anpassen</string>
+    <string name="appearance_summary">Design, Farben und Darstellung des Dateimanagers anpassen</string>
     <string name="ui_summary">Steuert, welche Informationen angezeigt werden, erlaubt das Anpassen von Seitenleiste und Oberfläche</string>
     <string name="behavior_summary">Ändern Sie Verhaltensweisen wie die erweiterte Suche und ob Dateien als neuer Task geöffnet werden sollen</string>
     <string name="security_summary">Passwort und Verschlüsselung festlegen</string>
@@ -693,6 +789,7 @@
     <string name="error_cannot_find_way_open">Keine Möglichkeit gefunden, die Datei zu öffnen</string>
     <string name="error_cant_decompress_that_file">Angefragtes Archiv kann nicht bearbeitet werden</string>
     <string name="analyse_storage">Speicher analysieren</string>
+    <string name="download_amaze_utils_text">Weiterleitung zu Amaze File Utilities. Diese Open-Source-App bietet integrierte Audio-, Video-, Bild- und Dokumentbetrachter, ermöglicht das Analysieren unnötiger Dateien zum Freigeben von Speicherplatz, schnelle Übertragungen per WLAN-P2P und vieles mehr.\nJetzt ausprobieren und damit das Projekt unterstützen.</string>
     <string name="download">Download</string>
     <string name="wifip2p">Wi-Fi P2P</string>
     <string name="amaze_utils_installed_alias">Danke für die Installation der Amaze File Utilities. Sie werden zur App weitergeleitet.</string>
@@ -705,10 +802,13 @@
     <string name="share_logs_summary">Erstellte Protokolle per E-Mail / Telegram teilen</string>
     <string name="open_with_amaze">Mit Amaze öffnen</string>
     <string name="confirmation">Bestätigung</string>
+    <string name="open_file_confirmation">Soll folgende Datei wirklich geöffnet werden?\n\nName:\n%s\n\nSpeicherort:\n%s\n\nGröße:\n%s\n\nMD5:\n%s\n\nSHA256:\n%s\n\n</string>
     <string name="error_google_play_cannot_update_myself">Laut Google Play-Richtlinien ist es Apps nicht gestattet, sich selbsttätig zu aktualisieren. Bitte aktualisieren Sie die App über den Play Store.</string>
     <string name="error_cannot_get_package_info">Die Package-Info aus der Datei \"%s\" zu erhalten war nicht möglich. Entweder ist diese Datei kein APK oder sie ist defekt.</string>
     <string name="preference_delete_confirmation">Löschen bestätigen</string>
     <string name="preference_delete_confirmation_summary">Sicherheitsabfrage vor dem Löschen von Dateien. Dies sollte möglichst nicht deaktiviert werden. </string>
+    <string name="preference_delete_permanently_without_confirmation">Endgültig löschen (Papierkorb deaktivieren)</string>
+    <string name="preference_delete_permanently_without_confirmation_summary">Dateien endgültig löschen, ohne sie in den Papierkorb zu verschieben. Vom Aktivieren dieser Option wird dringend abgeraten!</string>
     <string name="protocol_ftps">Secure FTP</string>
     <string name="unavailable">Nicht verfügbar</string>
 
@@ -717,6 +817,7 @@
     <string name="importing_completed">Importieren abgeschlossen</string>
     <string name="invalid_backup_file">Ungültige Sicherungsdatei</string>
     <string name="import_failed_for">Importieren fehlgeschlagen, für:</string>
+    <string name="free_of">%s\n %s frei von %s</string>
     <string name="cloud_error_fdroid">Das Amaze Cloud-Plug-In wird von der F-Droid-Version nicht unterstützt. Bitte verwenden Sie die Play Store-Version von Amaze.</string>
     <string name="disable_player_intent_filters">Aktionsfilter für Player deaktivieren</string>
     <string name="disable_player_intent_filters_summary">In Amaze integrierten Mediaplayer für Dateiauswahl deaktivieren</string>
@@ -754,5 +855,9 @@
     <string name="trash_bin_retention_bytes_summary">Maximale Datenmenge (in MB), die der Papierkorb speichern kann</string>
     <string name="trash_bin_cleanup_interval_title">Reinigungsintervall</string>
     <string name="trash_bin_cleanup_interval_summary">Intervall für automatische Bereinigung auslösen (Stunden)</string>
-    </resources>
+    <string name="file_deletion">Dateilöschung</string>
+    <string name="error_mediastore_query_uri">Fehler beim Abfragen der Inhalts-URI der ausgewählten Mediendatei. MediaStore aktualisieren und erneut versuchen.</string>
+    <string name="no_terminal_apps">Keine Terminal-Apps installiert</string>
+    <string name="no_terminal_apps_message"><![CDATA[<p>Auf diesem Gerät wurden keine Terminal-Apps gefunden.</p><p>Um diese Funktion nutzen zu können, muss zuerst eine der folgenden Terminal-Apps installiert werden:<ul><li><a href=\"https://termoneplus.com/\">Termone Plus</a></li><li><a href=\"https://termux.dev\">Termux</a> (möglicherweise ist zudem eine <a href=\"https://github.com/termux/termux-tasker#allow-external-apps-property-optional\">zusätzliche Konfiguration</a> erforderlich)</li><li><a href=\"https://github.com/jackpal/Android-Terminal-Emulator\">Jack Palovichs Android Terminal Emulator</a> (wird nicht mehr weiterentwickelt)</li></ul></p>]]></string>
+</resources>
 

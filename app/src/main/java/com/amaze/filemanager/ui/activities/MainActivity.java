@@ -23,7 +23,6 @@ package com.amaze.filemanager.ui.activities;
 import static android.os.Build.VERSION.SDK_INT;
 import static android.os.Build.VERSION_CODES.JELLY_BEAN_MR1;
 import static android.os.Build.VERSION_CODES.KITKAT;
-import static android.os.Build.VERSION_CODES.KITKAT_WATCH;
 import static android.os.Build.VERSION_CODES.LOLLIPOP;
 import static android.os.Build.VERSION_CODES.M;
 import static android.os.Build.VERSION_CODES.N;
@@ -55,7 +54,6 @@ import static com.amaze.filemanager.ui.dialogs.SftpConnectDialog.ARG_PROTOCOL;
 import static com.amaze.filemanager.ui.dialogs.SftpConnectDialog.ARG_USERNAME;
 import static com.amaze.filemanager.ui.fragments.FtpServerFragment.REQUEST_CODE_SAF_FTP;
 import static com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstants.PREFERENCE_BOOKMARKS_ADDED;
-import static com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstants.PREFERENCE_COLORED_NAVIGATION;
 import static com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstants.PREFERENCE_NEED_TO_SET_HOME;
 import static com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstants.PREFERENCE_VIEW;
 
@@ -115,6 +113,7 @@ import com.amaze.filemanager.ui.dialogs.AlertDialog;
 import com.amaze.filemanager.ui.dialogs.GeneralDialogCreation;
 import com.amaze.filemanager.ui.dialogs.HiddenFilesDialog;
 import com.amaze.filemanager.ui.dialogs.HistoryDialog;
+import com.amaze.filemanager.ui.dialogs.OpenFolderInTerminalFragment;
 import com.amaze.filemanager.ui.dialogs.RenameBookmark;
 import com.amaze.filemanager.ui.dialogs.RenameBookmark.BookmarkCallback;
 import com.amaze.filemanager.ui.dialogs.SftpConnectDialog;
@@ -132,7 +131,6 @@ import com.amaze.filemanager.ui.fragments.TabFragment;
 import com.amaze.filemanager.ui.fragments.data.MainFragmentViewModel;
 import com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstants;
 import com.amaze.filemanager.ui.strings.StorageNamingHelper;
-import com.amaze.filemanager.ui.theme.AppTheme;
 import com.amaze.filemanager.ui.views.CustomZoomFocusChange;
 import com.amaze.filemanager.ui.views.appbar.AppBar;
 import com.amaze.filemanager.ui.views.drawer.Drawer;
@@ -155,7 +153,6 @@ import com.leinardi.android.speeddial.FabWithLabelView;
 import com.leinardi.android.speeddial.SpeedDialActionItem;
 import com.leinardi.android.speeddial.SpeedDialOverlayLayout;
 import com.leinardi.android.speeddial.SpeedDialView;
-import com.readystatesoftware.systembartint.SystemBarTintManager;
 import com.topjohnwu.superuser.Shell;
 
 import android.annotation.SuppressLint;
@@ -212,7 +209,9 @@ import io.reactivex.Flowable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.schedulers.Schedulers;
+import kotlin.Unit;
 import kotlin.collections.ArraysKt;
+import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.text.Charsets;
 
@@ -222,7 +221,7 @@ public class MainActivity extends PermissionsActivity
         CloudConnectionCallbacks,
         LoaderManager.LoaderCallbacks<Cursor>,
         FolderChooserDialog.FolderCallback,
-        PermissionsActivity.OnPermissionGranted {
+        Function0<Unit> {
 
   private static final Logger LOG = LoggerFactory.getLogger(MainActivity.class);
 
@@ -415,7 +414,7 @@ public class MainActivity extends PermissionsActivity
 
     String actionIntent = intent != null ? intent.getAction() : null;
 
-    if (Intent.ACTION_GET_CONTENT.equals(actionIntent)
+    if (isFilePickerIntent(actionIntent)
         || RingtoneManager.ACTION_RINGTONE_PICKER.equals(actionIntent)
         || Intent.ACTION_VIEW.equals(actionIntent)
         || Intent.ACTION_SEND.equals(actionIntent)
@@ -542,9 +541,8 @@ public class MainActivity extends PermissionsActivity
     }
   }
 
-  @Override
   @SuppressLint("CheckResult")
-  public void onPermissionGranted() {
+  public Unit invoke() {
     drawer.refreshDrawer();
     TabFragment tabFragment = getTabFragment();
     boolean b = getBoolean(PREFERENCE_NEED_TO_SET_HOME);
@@ -573,6 +571,7 @@ public class MainActivity extends PermissionsActivity
         if (main1 != null) ((MainFragment) main1).updateList(false);
       }
     }
+    return null;
   }
 
   private void checkForExternalPermission() {
@@ -609,6 +608,11 @@ public class MainActivity extends PermissionsActivity
     return false;
   }
 
+  private static boolean isFilePickerIntent(@Nullable String actionIntent) {
+    return Intent.ACTION_GET_CONTENT.equals(actionIntent)
+        || Intent.ACTION_OPEN_DOCUMENT.equals(actionIntent);
+  }
+
   /** Checks for the action to take when Amaze receives an intent from external source */
   private void checkForExternalIntent(Intent intent) {
     final String actionIntent = intent.getAction();
@@ -618,7 +622,7 @@ public class MainActivity extends PermissionsActivity
 
     final String type = intent.getType();
 
-    if (actionIntent.equals(Intent.ACTION_GET_CONTENT)) {
+    if (isFilePickerIntent(actionIntent)) {
       // file picker intent
       mReturnIntent = true;
       String text =
@@ -1073,6 +1077,17 @@ public class MainActivity extends PermissionsActivity
     }
   }
 
+  public void teleportToFile(HybridFile file) {
+    String parentPath = file.getParent(this);
+    if (parentPath == null) {
+      scrollToFileName = null;
+      goToMain(file.getPath());
+      return;
+    }
+    scrollToFileName = file.getName(this);
+    goToMain(parentPath);
+  }
+
   @Override
   public boolean onCreateOptionsMenu(Menu menu) {
     MenuInflater menuInflater = getMenuInflater();
@@ -1149,6 +1164,7 @@ public class MainActivity extends PermissionsActivity
       menu.findItem(R.id.hiddenitems).setVisible(true);
       menu.findItem(R.id.view).setVisible(true);
       menu.findItem(R.id.extract).setVisible(false);
+      menu.findItem(R.id.open_in_terminal).setVisible(true);
       invalidatePasteSnackbar(true);
       findViewById(R.id.buttonbarframe).setVisibility(View.VISIBLE);
     } else if (fragment instanceof AppsListFragment
@@ -1162,6 +1178,7 @@ public class MainActivity extends PermissionsActivity
       menu.findItem(R.id.home).setVisible(false);
       menu.findItem(R.id.history).setVisible(false);
       menu.findItem(R.id.extract).setVisible(false);
+      menu.findItem(R.id.open_in_terminal).setVisible(false);
       if (fragment instanceof ProcessViewerFragment) {
         menu.findItem(R.id.sort).setVisible(false);
       } else if (fragment instanceof FtpServerFragment) {
@@ -1185,6 +1202,7 @@ public class MainActivity extends PermissionsActivity
       menu.findItem(R.id.hiddenitems).setVisible(false);
       menu.findItem(R.id.view).setVisible(false);
       menu.findItem(R.id.extract).setVisible(true);
+      menu.findItem(R.id.open_in_terminal).setVisible(false);
       invalidatePasteSnackbar(false);
     }
     return super.onPrepareOptionsMenu(menu);
@@ -1308,6 +1326,9 @@ public class MainActivity extends PermissionsActivity
             }
           } else if (item.getItemId() == R.id.search) {
             getAppbar().getSearchView().revealSearchView();
+          } else if (item.getItemId() == R.id.open_in_terminal) {
+            OpenFolderInTerminalFragment.Companion.openTerminalOrShow(
+                mainFragment.getCurrentPath(), this);
           }
           return null;
         },
@@ -1800,36 +1821,6 @@ public class MainActivity extends PermissionsActivity
     mainActivity.getSupportActionBar().setBackgroundDrawable(colorDrawable);
 
     drawer.setBackgroundColor(colorDrawable.getColor());
-
-    if (SDK_INT >= LOLLIPOP) {
-      // for lollipop devices, the status bar color
-      mainActivity.getWindow().setStatusBarColor(colorDrawable.getColor());
-      if (getBoolean(PREFERENCE_COLORED_NAVIGATION)) {
-        mainActivity
-            .getWindow()
-            .setNavigationBarColor(PreferenceUtils.getStatusColor(colorDrawable.getColor()));
-      } else {
-        if (getAppTheme().equals(AppTheme.LIGHT)) {
-          mainActivity
-              .getWindow()
-              .setNavigationBarColor(Utils.getColor(this, android.R.color.white));
-        } else if (getAppTheme().equals(AppTheme.BLACK)) {
-          mainActivity
-              .getWindow()
-              .setNavigationBarColor(Utils.getColor(this, android.R.color.black));
-        } else {
-          mainActivity
-              .getWindow()
-              .setNavigationBarColor(Utils.getColor(this, R.color.holo_dark_background));
-        }
-      }
-    } else if (SDK_INT == KITKAT_WATCH || SDK_INT == KITKAT) {
-
-      // for kitkat devices, the status bar color
-      SystemBarTintManager tintManager = new SystemBarTintManager(this);
-      tintManager.setStatusBarTintEnabled(true);
-      tintManager.setStatusBarTintColor(colorDrawable.getColor());
-    }
   }
 
   void initialiseFab() {
@@ -2025,7 +2016,7 @@ public class MainActivity extends PermissionsActivity
   public void renameBookmark(final String title, final String path) {
     if (dataUtils.containsBooks(new String[] {title, path}) != -1) {
       RenameBookmark renameBookmark = RenameBookmark.getInstance(title, path, getAccent());
-      if (renameBookmark != null) renameBookmark.show(getFragmentManager(), "renamedialog");
+      if (renameBookmark != null) renameBookmark.show(getSupportFragmentManager(), "renamedialog");
     }
   }
 
@@ -2567,6 +2558,10 @@ public class MainActivity extends PermissionsActivity
 
   public String getScrollToFileName() {
     return this.scrollToFileName;
+  }
+
+  public void setScrollToFileName(@Nullable String scrollToFileName) {
+    this.scrollToFileName = scrollToFileName;
   }
 
   /**
